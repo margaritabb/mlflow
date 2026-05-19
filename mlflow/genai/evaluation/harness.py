@@ -933,7 +933,7 @@ def _compute_eval_scores(
 
 def _get_new_expectations(eval_item: EvalItem) -> list[Expectation]:
     existing_expectations = {
-        a.name for a in eval_item.trace.info.assessments if a.expectation is not None
+        a.name for a in (eval_item.trace.info.assessments or []) if a.expectation is not None
     }
     return [
         exp

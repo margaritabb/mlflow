@@ -77,6 +77,8 @@ class TraceInfo(_MlflowObject):
         d = d.copy()
         if assessments := d.get("assessments"):
             d["assessments"] = [Assessment.from_dictionary(a) for a in assessments]
+        elif "assessments" in d:
+            d["assessments"] = []
 
         if trace_location := d.get("trace_location"):
             d["trace_location"] = TraceLocation.from_dict(trace_location)
